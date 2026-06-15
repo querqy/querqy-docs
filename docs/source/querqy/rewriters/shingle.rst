@@ -27,8 +27,6 @@ Reference
 Configuration
 -------------
 
-**Querqy 5**
-
 | :code:`POST /solr/mycollection/querqy/rewriter/shingle?action=save`
 | :code:`Content-Type: application/json`
 
@@ -42,16 +40,6 @@ Configuration
        }
    }
 
-
-
-**Querqy 4**
-
-.. code-block:: xml
-
-   <lst name="rewriter">
-     <str name="class">querqy.solr.contrib.ShingleRewriterFactory</str>
-     <bool name="acceptGeneratedTerms">false</bool>
-   </lst>
 
 
 acceptGeneratedTerms

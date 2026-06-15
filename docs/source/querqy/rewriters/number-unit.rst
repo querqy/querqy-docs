@@ -73,8 +73,6 @@ the JSON is put into a string value for the property ``config``.
 
    .. group-tab:: Solr
 
-      **Querqy 5**
-      
       | :code:`POST /solr/mycollection/querqy/rewriter/number_unit?action=save`
       | :code:`Content-Type: application/json`
       
@@ -88,17 +86,7 @@ the JSON is put into a string value for the property ``config``.
             }
         }
       
-      
-      **Querqy 4**
-      
-      .. code-block:: xml
-        :linenos:
-      
-        <lst name="rewriter">
-          <str name="class">querqy.solr.contrib.NumberUnitRewriterFactory</str>
-          <str name="config">number-unit-config.json</str>
-        </lst>
-      
+
 
 Configuring filter queries
 ==========================

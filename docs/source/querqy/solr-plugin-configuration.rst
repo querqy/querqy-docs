@@ -3,14 +3,9 @@
 Advanced Solr plugin configuration
 ==================================
 
-.. include:: hint-querqy-5-solr.txt
-
-
 In the `installation <querqy-installation>`_ section you have already seen how
-to set up the Querqy query parser and the Querqy query component in
+to set up the Querqy request handler, query parser and query component in
 ``solrconfig.xml``:
-
-**Querqy 5**
 
 .. code-block:: xml
 
@@ -29,37 +24,22 @@ to set up the Querqy query parser and the Querqy query component in
  -->
  <searchComponent name="query" class="querqy.solr.QuerqyQueryComponent"/>
 
-**Querqy 4**
-
-.. code-block:: xml
-
- <!--
-     Add the Querqy query parser.
- -->
- <queryParser name="querqy" class="querqy.solr.DefaultQuerqyDismaxQParserPlugin"/>
-
- <!--
-    Override the default QueryComponent.
- -->
- <searchComponent name="query" class="querqy.solr.QuerqyQueryComponent"/>
-
 This section will explain additional configuration options:
 
-* Define how to deal with undefined rewriters in the rewrite chain (Querqy 5)
+* Define how to deal with undefined rewriters in the rewrite chain
 * The term query cache that avoids building Lucene queries for sub-queries
   created in query rewriting that never match in specific fields
 * The info logging for query rewriters
 * The parser for the user query string
-* Changing the rewriter request handler path (Querqy 5)
+* Changing the rewriter request handler path
 * Configuring how rewriter definitions are stored in ZooKeeper
 
 .. _querqy-unknown-rewriters:
 
-Dealing with undefined rewriters in the rewrite chain (Querqy 5)
-----------------------------------------------------------------
+Dealing with undefined rewriters in the rewrite chain
+------------------------------------------------------
 
-In Querqy 5 the rewriter chain is passed as a list of rewriter IDs in a request
-parameter:
+The rewriter chain is passed as a list of rewriter IDs in a request parameter:
 
 :code:`querqy.rewriters=rewriter1,rewriter2`
 
@@ -171,10 +151,6 @@ Version-independent cache configuration (solrconfig.xml):
 
 
 
-Please see below for additional configuration for your Querqy version.
-
-**Querqy 5**
-
 .. code-block:: xml
 
  <!-- Tell the Querqy query parser to use the custom cache: -->
@@ -198,7 +174,7 @@ Please see below for additional configuration for your Querqy version.
 
  </queryParser>
 
-If you `changed the request handler name <#changing-the-name-of-the-rewriter-request-handler-querqy-5>`_ of the
+If you `changed the request handler name <#changing-the-name-of-the-rewriter-request-handler>`_ of the
 :code:`querqy.solr.QuerqyRewriterRequestHandler`, you will have to set this name
 at the :code:`querqy.solr.TermQueryCachePreloader` (line #9):
 
@@ -217,35 +193,6 @@ at the :code:`querqy.solr.TermQueryCachePreloader` (line #9):
       </listener>
    </query>
 
-
-**Querqy 4**
-
-.. code-block:: xml
-
- <!-- Tell the Querqy query parser to use the custom cache: -->
- <queryParser name="querqy" class="querqy.solr.DefaultQuerqyDismaxQParserPlugin">
-
-    <!--
-       A reference to the custom cache. It must match the
-       cache name that you have used in the cache definition.
-    -->
-    <str name="termQueryCache.name">querqyTermQueryCache</str>
-
-
-    <!--
-     If true, the cache will be updated after preloading for terms
-     from all user queries, including those that were not rewritten.
-     In most cases this should be set to 'false' in order to make sure
-     that the information for the right-hand side terms of your rewrite rules
-     is never evicted from the cache.
-    -->
-    <bool name="termQueryCache.update">false</bool>
-
-    <lst name="rewriteChain">
-      <!-- ... -->
-    </lst>
-
- </queryParser>
 
 
 .. _solr-query-string-parser:
@@ -305,8 +252,8 @@ map parsed to its init method. Note that
 ``SolrQuerqyParserFactory.createParser()`` is called per request implying that
 QuerqyParsers are allowed to be stateful.
 
-Changing the name of the rewriter request handler (Querqy 5)
-------------------------------------------------------------
+Changing the name of the rewriter request handler
+-------------------------------------------------
 
 The rewriter request handler is normally configured for the path
 :code:`/querqy/rewriter`:
@@ -350,8 +297,8 @@ change this path. Should you ever have to change it, you will need to change the
 
 .. _querqy-store-rewriters:
 
-Configuring how rewriter definitions are stored in ZooKeeper (Querqy 5)
------------------------------------------------------------------------
+Configuring how rewriter definitions are stored in ZooKeeper
+------------------------------------------------------------
 
 In SolrCloud, rewriter configurations are stored in ZooKeeper under the path
 :code:`querqy/rewriters` as part of the collection's config. You can set a
@@ -397,8 +344,7 @@ size limit. If you change this limit, the new limit will only be applied at the
 next time when rewriters are saved.
 
 .. [1] The queryParser class in the example below is
-  :code:`querqy.solr.QuerqyDismaxQParserPlugin` for Query 5 and
-  :code:`querqy.solr.DefaultQuerqyDismaxQParserPlugin` for Query 4.
+  :code:`querqy.solr.QuerqyDismaxQParserPlugin`.
 
 Selecting rewriter storage (Querqy 5.9+)
 ----------------------------------------

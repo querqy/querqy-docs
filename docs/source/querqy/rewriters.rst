@@ -274,11 +274,7 @@ search engine below.
 
 
    .. group-tab:: Solr
-      
-      .. include:: hint-querqy-5-solr.txt
-      
-      **Querqy 5**
-      
+
       Querqy adds a URL endpoint to Solr for managing rewriters. When you set up
       Querqy in :code:`solrconfig.xml`, you've added a request handler for this:
       
@@ -344,7 +340,7 @@ search engine below.
       Please see :ref:`this section <querqy-unknown-rewriters>` in the 'Advanced Solr
       Plugin Configuration' documentation for an option to ignore missing rewriters.
       
-      .. rubric:: Updating and deleting rewriters (Querqy 5)
+      .. rubric:: Updating and deleting rewriters
       
       To update a rewriter configuration, just send the updated configuration in a
       POST request with :code:`action=save` to the same rewriter URL again.
@@ -356,7 +352,7 @@ search engine below.
       
       will delete your common_rules rewriter.
       
-      .. rubric:: Getting rewriter information (Querqy 5)
+      .. rubric:: Getting rewriter information
       
       You can get a list of configured rewriters at:
       
@@ -369,82 +365,7 @@ search engine below.
       :code:`GET /solr/mycollection/querqy/rewriter/common_rules`
       
       
-      **Querqy 4**
-      
-      The rewrite chain is configured at the Querqy query parser in solrconfig.xml:
-      
-      .. code-block:: xml
-        :linenos:
-        :emphasize-lines: 6,8-22
-      
-        <!--
-          Add the Querqy query parser.
-        -->
-        <queryParser name="querqy" class="querqy.solr.DefaultQuerqyDismaxQParserPlugin">
-      
-          <lst name="rewriteChain">
-      
-              <!--
-                Common Rules Rewriter
-              -->
-              <lst name="rewriter">
-      
-                <str name="id">commonRules</str>
-      
-                <str name="class">querqy.solr.SimpleCommonRulesRewriterFactory</str>
-      
-                  <!--
-                    The file that contains rules for synonyms, boosting etc.
-                  -->
-                <str name="rules">rules.txt</str>
-      
-              </lst>
-      
-              <!--
-      
-                You can add more rewriters here
-      
-              <lst name="rewriter">
-                <str name="id">rewriter2</str>
-                <str name="class">...</str>
-                ....
-              </lst>
-      
-              <lst name="rewriter">
-                <str name="class">...</str>
-                ....
-              </lst>
-      
-              -->
-      
-      
-        </queryParser>
-      
-      
-      The :code:`lst` element :code:`rewriteChain` (line #6) serves as a container for
-      the rewriters.
-      
-      Each rewriter is defined in a :code:`rewriter` :code:`lst` element (#11).
-      
-      All rewriters must have a :code:`class` property (#15) that specifies a factory
-      for creating the rewriter.
-      
-      The :code:`id` property (#13) is optional. In some cases the id is used to route
-      request parameters to a specific rewriter.
-      
-      The 'id' and 'class' properties are the only properties that are available for
-      all rewriters. Rewriters can have additional properties that will only have a
-      meaning for the specific rewriter implementation.
-      
-      In the example, the ``rules`` property specifies the resource that contains rule
-      definitions for the 'Common Rules Rewriter'. Resources are files that are either
-      kept in ZooKeeper as part of the configset (SolrCloud) or in the 'conf' folder
-      of a Solr core in standalone or master-slave Solr. They can be gzipped, which
-      will be auto-detected by Querqy, regardless of the file name. If you keep your
-      files in ZooKeeper, remember the maximum file size in ZooKeeper (default: 1 MB).
-      
-      
-      .. rubric:: Example: Configuring rewriter via curl (Querqy 5)
+      .. rubric:: Example: Configuring rewriter via curl
       
       .. note::
         In these examples we use :code:`curl` and :code:`jq` to retrieve and edit

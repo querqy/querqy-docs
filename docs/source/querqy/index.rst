@@ -202,39 +202,23 @@ Installation
       
       * Put the .jar file into `Solr's lib folder`_. We currently recommend putting querqy into the
         :code:`<solr_install>/server/solr-webapp/webapp/WEB-INF/lib/` folder.
-      * Add the Querqy request handler (Querqy 5 only), the Querqy query parser and
-        the Querqy query component to your ``solrconfig.xml`` file:
-      
-      **Querqy 5**
-      
+      * Add the Querqy request handler, the Querqy query parser and the Querqy
+        query component to your ``solrconfig.xml`` file:
+
       .. code-block:: xml
-      
+
         <!--
             Add the Querqy request handler.
         -->
         <requestHandler name="/querqy/rewriter" class="querqy.solr.QuerqyRewriterRequestHandler" />
-        
+
         <!--
             Add the Querqy query parser.
         -->
         <queryParser name="querqy" class="querqy.solr.QuerqyDismaxQParserPlugin"/>
-        
+
         <!--
             Override the default QueryComponent.
-        -->
-        <searchComponent name="query" class="querqy.solr.QuerqyQueryComponent"/>
-      
-      **Querqy 4**
-      
-      .. code-block:: xml
-      
-        <!--
-            Add the Querqy query parser.
-        -->
-        <queryParser name="querqy" class="querqy.solr.DefaultQuerqyDismaxQParserPlugin"/>
-      
-        <!--
-          Override the default QueryComponent.
         -->
         <searchComponent name="query" class="querqy.solr.QuerqyQueryComponent"/>
       

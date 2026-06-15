@@ -80,8 +80,6 @@ Setting up a Word Break Rewriter
 
    .. group-tab:: Solr
 
-      **Querqy 5**
-      
       | :code:`POST /solr/mycollection/querqy/rewriter/word_break?action=save`
       | :code:`Content-Type: application/json`
       
@@ -134,26 +132,6 @@ Setting up a Word Break Rewriter
               }
           }
       
-      **Querqy 4**
-      
-      .. code-block:: xml
-        :linenos:
-      
-        <lst name="rewriter">
-          <str name="class">querqy.solr.contrib.WordBreakCompoundRewriterFactory</str>
-          <str name="dictionaryField">f1</str>
-          <bool name="lowerCaseInput">true</bool>
-          <int name="decompound.maxExpansions">5</int>
-          <bool name="decompound.verifyCollation">true</bool>
-          <str name="morphology">GERMAN</str>
-          <arr name="reverseCompoundTriggerWords">
-            <str>for</str>
-          </arr>
-          <arr name="protectedWords">
-            <str>slipper</str>
-            <str>wissenschaft</str>
-          </arr>
-        </lst>
 
 
 The Word Break Rewriter is backed by a dictionary of known words. The

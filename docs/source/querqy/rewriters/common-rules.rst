@@ -62,8 +62,6 @@ Configuring rules
 
    .. group-tab:: Solr
 
-      **Querqy 5**
-      
       The rules for the 'Common Rules Rewriter' are passed as the ``rules`` property
       in the rewriter configuration:
       
@@ -82,31 +80,6 @@ Configuring rules
         }
       
       Remember to JSON-escape your rules.
-      
-      
-      **Querqy 4**
-      
-      The rules for the 'Common Rules Rewriter' are maintained in the resource that
-      you configured as property ``rules`` for the
-      SimpleCommonRulesRewriterFactory.
-      
-      .. code-block:: xml
-        :linenos:
-        :emphasize-lines: 5
-      
-        <queryParser name="querqy" class="querqy.solr.DefaultQuerqyDismaxQParserPlugin">
-          <lst name="rewriteChain">
-              <lst name="rewriter">
-                <str name="class">querqy.solr.SimpleCommonRulesRewriterFactory</str>
-                <str name="rules">rules.txt</str>
-            </lst>
-          </lst>
-        </queryParser>
-      
-      This `rules` files must be in UTF-8 character encoding. The maximum file size of
-      is 1 MB if Solr runs as SolrCloud and if you didn't change the maximum file size
-      in Zookeeper. You can however gzip the file - Querqy will automatically detect
-      this and uncompress the file.
 
 
 Structure of a rule
@@ -244,11 +217,8 @@ the current wildcard implementation, which might be removed in the future:
 * It cannot be combined with the right-hand input boundary marker (...").
 
 
-**Querqy 5**
-
-So far, input matching requires that all specified input terms match the query.
-Starting with version 5, Querqy adds the option to express more complex boolean
-semantics for input matching.
+Querqy also supports expressing more complex boolean semantics for input
+matching.
 
 You will have to enable **boolean input matching** in the rewriter configuration
 by setting the ``allowBooleanInput`` to ``true``:
@@ -811,41 +781,19 @@ We will tell Querqy to only apply the first rule after sorting them by the
 
    .. group-tab:: Solr
 
-      In order to enable rule selection we need to make sure that a rewriter ID has
-      been configured for the Common Rules rewriter in solrconfig.xml (Querqy 4 only,
-      Querqy 5 provides the ID automatically by using the rewriter configuration API):
-      
-      .. code-block:: xml
-        :linenos:
-        :emphasize-lines: 8
-      
-        <queryParser name="querqy" class="querqy.solr.DefaultQuerqyDismaxQParserPlugin">
-          <lst name="rewriteChain">
-      
-            <lst name="rewriter">
-              <!--
-      	         Note the rewriter ID:
-              -->
-              <str name="id">common1</str>
-              <str name="class">querqy.solr.SimpleCommonRulesRewriterFactory</str>
-              <str name="rules">rules.txt</str>
-                      <!-- ... -->
-            </lst>
-          </lst>
-        </queryParser>
-
-      We can order the rules by the value of the 'priority' property in descending
-      order and tell Querqy that it should only apply the rule with the highest
-      priority using the following request parameters:
+      The rewriter name is set by the URL path used when creating the rewriter via
+      the rewriter API (for example, ``/querqy/rewriter/common_rules`` gives the
+      name ``common_rules``). This name is used as the rewriter ID in rule selection
+      request parameters:
 
       .. code-block:: Text
-      
-        querqy.common1.criteria.sort=priority desc
-        querqy.common1.criteria.limit=1
-      
-      The parameters have a common prefix 'querqy.common1.criteria' where 'common1'
-      matches the rewriter ID that was configured in solrconfig.xml. This allows us to
-      scope the rule selection and ordering per rewriter.
+
+        querqy.common_rules.criteria.sort=priority desc
+        querqy.common_rules.criteria.limit=1
+
+      The parameters have a common prefix ``querqy.<rewriterName>.criteria`` where
+      ``common_rules`` is the name used when the rewriter was created. This allows
+      rule selection to be scoped per rewriter.
 
 ``sort`` specifies the property to sort by and the sort order, which can
 take the values 'asc' and 'desc'
@@ -1069,10 +1017,8 @@ Configuration
 
    .. group-tab:: Solr
 
-      **Querqy 5**
-      
       .. code-block:: JSON
-      
+
         {
           "class": "querqy.solr.rewriter.commonrules.CommonRulesRewriterFactory",
           "config": {
@@ -1084,35 +1030,11 @@ Configuration
               "querqyParser": "querqy.rewrite.commonrules.WhiteSpaceQuerqyParserFactory"
           }
         }
-      
-      
-      **Querqy 4**
-      
-      
-      .. code-block:: xml
-      
-        <lst name="rewriter">
-          <str name="class">querqy.solr.SimpleCommonRulesRewriterFactory</str>
-          <str name="rules">rules.txt</str>
-          <bool name="ignoreCase">true</bool>
-          <bool name="buildTermCache">true</bool>
-          <str name="boostMethod">MULTIPLICATIVE</str>
-          <str name="querqyParser">querqy.rewrite.commonrules.WhiteSpaceQuerqyParserFactory</str>
-        </lst>
-      
+
       rules
-        *Querqy 5*: A property containing the rules for rewriting. Remember to escape
-        the rules for JSON.
-      
-        *Querqy 4*: The rule definitions file containing the rules for rewriting. The
-        file is kept in the configset of the collection in ZooKeeper (SolrCloud) or in
-        the 'conf' folder of the Solr core in standalone or master-slave Solr.
-      
-        Note that the default maximum file size in ZooKeeper is 1 MB. For Querqy 4,
-        the file can be gzipped. Querqy will auto-detect whether the file is
-        compressed, regardless of the file name. Querqy 5 will compress and split
-        files automatically.
-      
+        A property containing the rules for rewriting. Remember to escape the rules
+        for JSON. Querqy compresses and splits large rule sets automatically.
+
         Required.
       
       ignoreCase
@@ -1127,15 +1049,14 @@ Configuration
         Default: ``true``
       
       boostMethod
-        *Querqy 5.4*: How to combine UP/DOWN boosts with the score of the main user
-        query. Available methods are ADDITIVE and MULTIPLICATIVE.
-      
+        How to combine UP/DOWN boosts with the score of the main user query.
+        Available methods are ADDITIVE and MULTIPLICATIVE.
+
         Default: ``ADDITIVE``
-      
+
       allowBooleanInput
-        *Querqy 5.0*: Whether to interpret the rule input definitions as boolean
-        expressions.
-      
+        Whether to interpret the rule input definitions as boolean expressions.
+
         Default: ``false``
       
       querqyParser
@@ -1179,10 +1100,10 @@ Request
 
    .. group-tab:: Solr
 
-      Parameters must be prefixed by ``querqy.<rewriter id>.``
-      
-      Example: ``querqy.common1.criteria.sort=priority desc`` - set 'criteria.sort'
-      for rewriter 'common1'.
+      Parameters must be prefixed by ``querqy.<rewriter name>.``
+
+      Example: ``querqy.common_rules.criteria.sort=priority desc`` - set
+      'criteria.sort' for a rewriter named 'common_rules'.
 
 
 criteria.filter
