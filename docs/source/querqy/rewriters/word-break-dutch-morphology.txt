@@ -1,0 +1,16 @@
+The Dutch morphology handles the linking elements *-s-*, *-e-*, *-en-* and
+*-er-* and the spelling changes that the modifier word can undergo when a
+linking element is added:
+
+- a doubled consonant is dropped: 'paddenpoel' (toadstool) = 'pad' (toad) +
+  'poel' (pool), 'zonnebril' (sunglasses) = 'zon' (sun) + 'bril' (glasses)
+- a long vowel is written with a single letter: 'schapenvlees' (mutton) =
+  'schaap' (sheep) + 'vlees' (meat)
+- a final voiceless consonant becomes voiced: 'duivenhok' (pigeon loft) =
+  'duif' (pigeon) + 'hok' (coop)
+- both of the last two: 'slavenhandel' (slave trade) = 'slaaf' (slave) +
+  'handel' (trade)
+
+It does not try to reverse word derivation (for example diminutives like
+'koekje') and does not cover irregular stem changes such as 'schip' ->
+'scheeps-'.

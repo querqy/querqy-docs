@@ -65,6 +65,20 @@ function applySearchEngine() {
 
 }
 
+function getTabEngine(label) {
+  var engine = String(label).trim().toLowerCase()
+  return (engine == 'elasticsearch' || engine == 'opensearch' || engine == 'solr') ? engine : null
+}
+
+function getSelectedTabEngine() {
+  try {
+    var name = window.sessionStorage.getItem('sphinx-tabs-last-selected')
+    return name ? getTabEngine(atob(name)) : null
+  } catch (e) {
+    return null
+  }
+}
+
 function changeSearchEngine(engine) {
 
   if (engine == 'solr') {
@@ -110,8 +124,22 @@ $( document ).ready(function() {
     }
   }
 
+  // The sphinx-tabs group tabs (Elasticsearch/OpenSearch/Solr) are the source of truth
+  // for the selected search engine. They remember their selection in the session storage
+  // (base64-encoded tab label).
+  var tabEngine = getSelectedTabEngine()
+  searchEngine = tabEngine ? tabEngine : defaultSearchEngine
+
   applySearchEngine()
 
+});
+
+// Keep the search engine specific text in sync with the selected group tab
+$(document).on('click', '.sphinx-tabs-tab.group-tab', function() {
+  var engine = getTabEngine($(this).text())
+  if (engine) {
+    changeSearchEngine(engine)
+  }
 });
 
 $(window).on('hashchange', function(e){

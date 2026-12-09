@@ -6,6 +6,9 @@
 .elasticsearch {
   display: none;
 }
+.opensearch {
+  display: none;
+}
 
 .se-select {}
 

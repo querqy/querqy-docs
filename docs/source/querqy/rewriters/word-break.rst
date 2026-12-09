@@ -173,10 +173,37 @@ example, when combining 'baumwolle' (cotton) with 'jacke' (jacket) to form
 modifier word 'baumwolle'. `[S. Langer (1998)] <https://www.cis.uni-muenchen.de/~stef/veroeffentlichungen/konvens1998.pdf>`_.
 mentions 68 different forms that modifier words can take in German compounds.
 The ``morphology`` setting enables language-specific word forms in
-compounds. Currently, the only available morphology implementation is GERMAN,
-which applies the 20 most popular compound forms listed on page 6 in [S. Langer
-(1998)]. The rewriter currently applies the morphology only when splitting
-compounds but not when creating them.
+compounds. The following morphologies are available for all search engines:
+
+``DEFAULT``
+  Words are joined without changing their form.
+
+``GERMAN``
+  Applies the 20 most popular compound forms listed on page 6 in [S. Langer
+  (1998)].
+
+.. tabs::
+
+   .. group-tab:: Elasticsearch
+
+      .. note:: Support for Dutch compounds is coming soon.
+
+   .. group-tab:: OpenSearch
+
+      .. note:: Querqy for OpenSearch 1.2.os3.6.0 and later also provides the
+        morphology ``DUTCH``. The top-level ``morphology`` setting is applied
+        when splitting compounds and when creating them.
+
+      .. include:: word-break-dutch-morphology.txt
+
+   .. group-tab:: Solr
+
+      .. note:: Querqy for Solr 5.10 and later also provides the morphology
+        ``DUTCH``. The top-level ``morphology`` setting is applied only when
+        splitting compounds. To use a morphology also for creating compounds,
+        set ``compound.morphology`` (Querqy for Solr 5.3 and greater).
+
+      .. include:: word-break-dutch-morphology.txt
 
 
 
@@ -290,11 +317,11 @@ lowerCaseInput
 
   Default: ``false``
 
-compound.morphology (Querqy >= 5.3)
+:raw-html:`<span class="elasticsearch">compound.morphology (Querqy for Elasticsearch 1.6es801.0 or later)</span><span class="opensearch">compound.morphology</span><span class="solr">compound.morphology (Querqy for Solr 5.3 or later)</span>`
   Apply language-specific morphology when creating compound words. Available
-  morphologies: ``DEFAULT``, ``GERMAN``.
+  morphologies: ``DEFAULT``, ``GERMAN``\ :raw-html:`<span class="opensearch">, <code class="docutils literal notranslate"><span class="pre">DUTCH</span></code> (Querqy for OpenSearch 1.2.os3.6.0 or later)</span><span class="solr">, <code class="docutils literal notranslate"><span class="pre">DUTCH</span></code> (Querqy for Solr 5.10 or later)</span>`.
 
-  Default: ``DEFAULT``
+  Default: :raw-html:`<span class="elasticsearch">the value of <code class="docutils literal notranslate"><span class="pre">morphology</span></code></span><span class="opensearch">the value of <code class="docutils literal notranslate"><span class="pre">morphology</span></code></span><span class="solr"><code class="docutils literal notranslate"><span class="pre">DEFAULT</span></code></span>`
 
 decompound.maxExpansions
   If a compound can be split at more than one position, how many variants at
@@ -308,15 +335,15 @@ decompound.verifyCollation
 
   Default: ``false``
 
-decompound.morphology (Querqy >= 5.3)
+:raw-html:`<span class="elasticsearch">decompound.morphology (Querqy for Elasticsearch 1.6es801.0 or later)</span><span class="opensearch">decompound.morphology</span><span class="solr">decompound.morphology (Querqy for Solr 5.3 or later)</span>`
   Apply language-specific morphology when splitting compound words. Available
-  morphologies: ``DEFAULT``, ``GERMAN``.
+  morphologies: ``DEFAULT``, ``GERMAN``\ :raw-html:`<span class="opensearch">, <code class="docutils literal notranslate"><span class="pre">DUTCH</span></code> (Querqy for OpenSearch 1.2.os3.6.0 or later)</span><span class="solr">, <code class="docutils literal notranslate"><span class="pre">DUTCH</span></code> (Querqy for Solr 5.10 or later)</span>`.
 
-  Default: ``DEFAULT``
+  Default: the value of ``morphology`` (``DEFAULT`` if not set)
 
-morphology (Querqy < 5.3)
-  Apply language-specific morphology in compound words. Only used
-  for compound splitting. Available morphologies: ``DEFAULT``, ``GERMAN``.
+morphology
+  :raw-html:`<span class="elasticsearch">Sets the default for <code class="docutils literal notranslate"><span class="pre">compound.morphology</span></code> and <code class="docutils literal notranslate"><span class="pre">decompound.morphology</span></code>. In versions of Querqy for Elasticsearch before 1.6es801.0, this was the only morphology setting and it was applied only when splitting compounds.</span><span class="opensearch">Sets the default for <code class="docutils literal notranslate"><span class="pre">compound.morphology</span></code> and <code class="docutils literal notranslate"><span class="pre">decompound.morphology</span></code>.</span><span class="solr">Sets the default for <code class="docutils literal notranslate"><span class="pre">decompound.morphology</span></code>. In versions of Querqy for Solr before 5.3, this was the only morphology setting and it was applied only when splitting compounds.</span>`
+  Available morphologies: ``DEFAULT``, ``GERMAN``\ :raw-html:`<span class="opensearch">, <code class="docutils literal notranslate"><span class="pre">DUTCH</span></code> (Querqy for OpenSearch 1.2.os3.6.0 or later)</span><span class="solr">, <code class="docutils literal notranslate"><span class="pre">DUTCH</span></code> (Querqy for Solr 5.10 or later)</span>`.
 
   Default: ``DEFAULT``
 
