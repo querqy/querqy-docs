@@ -590,7 +590,63 @@ DECORATE rules
       ('REDIRECT /service/faq') but returns the configured value 'as is'. You could
       even configure a JSON-formatted value in this place but you have to assure that
       the value does not contain any line break.
-      
+
+      .. rubric:: Keyed decorations
+
+      A decorate instruction can be given a key, which is put in brackets after the
+      ``DECORATE`` predicate. Keyed decorations are grouped by their key in the
+      response, so that a client will find all decorations for a given key in one
+      place - even if the decorations were emitted by several different rules. This is
+      useful, for example, if the client renders banners and messages in different
+      parts of the search result page:
+
+      .. code-block:: Text
+        :linenos:
+
+        sale =>
+          DECORATE(banner): /banners/summer-sale.png
+
+        discount =>
+          DECORATE(banner): /banners/discounts.png
+          DECORATE(message): Discounts cannot be combined
+
+      For the query 'sale discount', the Solr response will contain an element
+      'querqy_named_decorations' with one array per key:
+
+      .. code-block:: xml
+        :linenos:
+        :emphasize-lines: 5-13
+
+        <response>
+          <lst name="responseHeader">...</lst>
+          <result name="response" numFound="0" start="0">...</result>
+          <lst name="facet_counts">...</lst>
+          <lst name="querqy_named_decorations">
+            <arr name="banner">
+              <str>/banners/summer-sale.png</str>
+              <str>/banners/discounts.png</str>
+            </arr>
+            <arr name="message">
+              <str>Discounts cannot be combined</str>
+            </arr>
+          </lst>
+        </response>
+
+      The following rules apply to keyed decorations:
+
+      * A key may only contain letters, digits and underscores (``banner``,
+        ``promo_2``). Other characters, such as a hyphen, and empty keys (``DECORATE(): ...``)
+        are rejected when the rules are loaded.
+      * Keyed decorations are returned in 'querqy_named_decorations', not in
+        'querqy_decorations'. Both kinds of decorate instructions can be used together
+        in the same rules.
+      * The values for a key are returned in the order in which the rules were applied.
+        If several rules emit the same value for a key, the value is returned
+        multiple times. By contrast, the values of unkeyed decorations
+        ('querqy_decorations') do not contain duplicates.
+      * As for unkeyed decorations, Querqy returns the value 'as is' and it must not
+        contain any line break.
+
 
 Properties: ordering, filtering and tracking of rules
 -----------------------------------------------------
