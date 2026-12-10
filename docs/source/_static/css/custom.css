@@ -39,9 +39,27 @@
 }
 .se-tab-elasticsearch {}
 
-/* Searchnik promo box in the sidebar (see _templates/layout.html) */
-.wy-menu .searchnik-promo {
-  margin: 24px 16px 16px 16px;
+/* Searchnik promo box in the sidebar (see _templates/layout.html). The dock
+   is the last child of the scrolling .wy-side-scroll and sticks to its bottom
+   edge, so the box stays visible while the navigation scrolls behind it. */
+.searchnik-promo-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  width: 300px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  background: #343131;
+  box-shadow: 0 -10px 12px -10px rgba(0, 0, 0, 0.6);
+}
+/* On very short windows, don't pin the box over the navigation */
+@media (max-height: 600px) {
+  .searchnik-promo-dock {
+    position: static;
+    box-shadow: none;
+  }
+}
+.searchnik-promo-dock .searchnik-promo {
   padding: 12px 14px;
   border: 1px solid #555555;
   border-radius: 4px;
@@ -49,19 +67,19 @@
   font-size: 90%;
   line-height: 1.4;
 }
-.wy-menu .searchnik-promo p {
+.searchnik-promo-dock .searchnik-promo p {
   margin: 0 0 8px 0;
 }
-.wy-menu .searchnik-promo .searchnik-promo-title {
+.searchnik-promo-dock .searchnik-promo .searchnik-promo-title {
   color: #ffffff;
   font-weight: bold;
 }
-.wy-menu .searchnik-promo a {
+.searchnik-promo-dock .searchnik-promo a {
   display: inline;
   padding: 0;
   color: #6ab0de;
 }
-.wy-menu .searchnik-promo a:hover {
+.searchnik-promo-dock .searchnik-promo a:hover {
   background: none;
   text-decoration: underline;
 }
