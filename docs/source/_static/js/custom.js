@@ -70,6 +70,47 @@ function getTabEngine(label) {
   return (engine == 'elasticsearch' || engine == 'opensearch' || engine == 'solr') ? engine : null
 }
 
+// The group tab labels that represent a search engine, in order of preference.
+// Tab sets that combine Elasticsearch and OpenSearch in one tab
+// ('Elasticsearch/OpenSearch') have no tab with the label of the engine itself.
+var COMBINED_TAB_LABEL = 'Elasticsearch/OpenSearch'
+var ENGINE_TAB_LABELS = {
+  'elasticsearch': ['Elasticsearch', COMBINED_TAB_LABEL],
+  'opensearch': ['OpenSearch', COMBINED_TAB_LABEL],
+  'solr': ['Solr']
+}
+
+// Like getTabEngine, but maps the combined tab to the currently selected engine
+// if that is Elasticsearch or OpenSearch, and to Elasticsearch otherwise.
+function getClickedTabEngine(label) {
+  if (String(label).trim() == COMBINED_TAB_LABEL) {
+    return (searchEngine == 'opensearch') ? 'opensearch' : 'elasticsearch'
+  }
+  return getTabEngine(label)
+}
+
+// sphinx-tabs only syncs tabs with the same label. Select the tab for the
+// engine in every tab set, falling back to the combined tab.
+function syncGroupTabs(engine) {
+  var labels = ENGINE_TAB_LABELS[engine]
+  if (!labels || typeof selectTab !== 'function' || typeof deselectTabList !== 'function') {
+    return
+  }
+  $('[role="tablist"]').each(function() {
+    var tabs = $(this).children('.sphinx-tabs-tab.group-tab')
+    for (var i = 0; i < labels.length; i++) {
+      var tab = tabs.filter(function() { return $(this).text().trim() == labels[i] }).get(0)
+      if (tab) {
+        if (tab.getAttribute('aria-selected') !== 'true') {
+          deselectTabList(tab)
+          selectTab(tab)
+        }
+        return
+      }
+    }
+  })
+}
+
 function getSelectedTabEngine() {
   try {
     var name = window.sessionStorage.getItem('sphinx-tabs-last-selected')
@@ -131,14 +172,29 @@ $( document ).ready(function() {
   searchEngine = tabEngine ? tabEngine : defaultSearchEngine
 
   applySearchEngine()
+  syncGroupTabs(searchEngine)
 
 });
 
-// Keep the search engine specific text in sync with the selected group tab
+// Keep the search engine specific text and the tab sets that have no tab with
+// the clicked label in sync with the selected group tab
 $(document).on('click', '.sphinx-tabs-tab.group-tab', function() {
-  var engine = getTabEngine($(this).text())
+  var engine = getClickedTabEngine($(this).text())
   if (engine) {
     changeSearchEngine(engine)
+
+    // Keep the clicked tab set in place while tab sets above it change height
+    var tabList = this.parentNode
+    var positionBefore = tabList.getBoundingClientRect().top
+    syncGroupTabs(engine)
+    window.scrollTo(0, window.scrollY + tabList.getBoundingClientRect().top - positionBefore)
+
+    // Remember the engine rather than the combined tab, so that a reload
+    // restores Elasticsearch or OpenSearch tabs
+    try {
+      window.sessionStorage.setItem('sphinx-tabs-last-selected', btoa(ENGINE_TAB_LABELS[engine][0]))
+    } catch (e) {
+    }
   }
 });
 
