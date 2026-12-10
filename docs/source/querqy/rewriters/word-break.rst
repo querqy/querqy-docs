@@ -78,6 +78,8 @@ Setting up a Word Break Rewriter
             }
         }
 
+      .. include:: hint-opensearch-core-plugin.txt
+
    .. group-tab:: Solr
 
       | :code:`POST /solr/mycollection/querqy/rewriter/word_break?action=save`
@@ -139,9 +141,56 @@ dictionary is just a field in the index - the ``dictionaryField``
 :raw-html:`<span class="elasticsearch">(line #4)</span>`.
 This field is normally a 'copy field' to which contents from  high-quality
 content fields is copied - usually fields like 'title', 'product type',
-'category', 'brand', 'colour' or other textual attributes. The Analyzer of this
+'category', 'colour' or other textual attributes. The Analyzer of this
 field should not apply any stemming. Using a Standard Tokenizer and a Lowercase
 Token Filter will be a good start.
+
+.. tabs::
+
+   .. group-tab:: Elasticsearch
+
+      The dictionary is always read from the ``dictionaryField`` in the index.
+
+   .. group-tab:: OpenSearch
+
+      .. rubric:: Using a dictionary file
+
+      Since Querqy for OpenSearch plugin v2.0, the dictionary can also be a file
+      that you upload to OpenSearch. Reference it with ``dictionaryId`` instead
+      of ``dictionaryField``:
+
+      .. code-block:: JSON
+        :linenos:
+        :emphasize-lines: 4
+
+        {
+            "class": "querqy.opensearch.rewriter.WordBreakCompoundRewriterFactory",
+            "config": {
+                  "dictionaryId" :  "product-terms",
+                  "lowerCaseInput": true,
+                  "decompound": {
+                      "maxExpansions": 5,
+                      "verifyCollation": true
+                  },
+                  "reverseCompoundTriggerWords": ["for"],
+                  "morphology": "GERMAN"
+            }
+        }
+
+      You need a dictionary file if you use the Word Break Rewriter in a
+      :ref:`search pipeline <querqy-opensearch-search-pipeline>`, because the
+      pipeline can't read from the index. A dictionary file also works when you
+      use Querqy as a query builder.
+
+      You can create the dictionary file from your documents with the
+      `querqy-corpus-tool <https://github.com/querqy/querqy-corpus-tool>`__ and
+      upload it with the :ref:`config CLI <querqy-opensearch-config-cli>`. See
+      :ref:`querqy-opensearch-word-break-dictionaries` for a step-by-step
+      description.
+
+   .. group-tab:: Solr
+
+      The dictionary is always read from the ``dictionaryField`` in the index.
 
 Setting ``lowerCaseInput`` to ``true``
 :raw-html:`<span class="elasticsearch">(#5)</span>`
@@ -293,7 +342,10 @@ dictionaryField
   Punctuation should be removed. No stemming should be applied. Typically a
   'copy field'.
 
-  Required.
+  Required\ :raw-html:`<span class="opensearch">, unless <code class="docutils literal notranslate"><span class="pre">dictionaryId</span></code> is set</span>`.
+
+:raw-html:`<span class="opensearch">dictionaryId (Querqy for OpenSearch plugin v2.0 or later)</span>`
+  :raw-html:`<span class="opensearch">The ID of an uploaded dictionary file (see <a class="reference internal" href="../opensearch-core-plugin.html#querqy-opensearch-word-break-dictionaries">Word Break dictionaries</a>). Use either <code class="docutils literal notranslate"><span class="pre">dictionaryField</span></code> or <code class="docutils literal notranslate"><span class="pre">dictionaryId</span></code>, not both. Required in a search pipeline.</span>`
 
 :raw-html:`<span class="elasticsearch">minSuggestionFreq</span><span class="solr">minSuggestionFrequency</span>`
   How many documents must contain a term in the dictionaryField before it is
@@ -331,7 +383,7 @@ decompound.maxExpansions
 
 decompound.verifyCollation
   Verify that parts of a split-up compound co-occur in the dictionaryField of
-  a document?
+  a document?\ :raw-html:`<span class="opensearch"> With <code class="docutils literal notranslate"><span class="pre">dictionaryId</span></code>, this requires a dictionary file in the <code class="docutils literal notranslate"><span class="pre">tsv_df_cooc</span></code> format.</span>`
 
   Default: ``false``
 

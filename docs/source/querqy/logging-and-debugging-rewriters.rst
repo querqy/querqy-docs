@@ -418,13 +418,20 @@ within the rewriter definition:
       sink for Info Logging under OpenSearch and it is not possible
       (yet) to provide a custom sink implementation.
 
+      .. note:: Since Querqy for OpenSearch plugin v2.0, you can also get the
+        info logging output in the search response, if Querqy runs in a
+        :ref:`search pipeline <querqy-opensearch-search-pipeline>`. The output
+        in the response doesn't need a sink. The ``log4j`` sink works in a
+        search pipeline as well, but the message is written once per request,
+        on the coordinating node (see :ref:`querqy-opensearch-pipeline-log4j`).
+
       The output in Log4j will look like this (using a file appender):
 
       .. code-block:: text
         :linenos:
 
-        [2021-03-26T13:23:43,006][INFO ][q.e.i.Log4jSink ] [node_s_0]DETAIL[ QUERQY ] {"id":"id-1001","msg":{"common_rules1":[{"APPLIED_RULES":["msg1"]}],"common_rules2":[{"APPLIED_RULES":["msg2"]}]}}
-        [2021-03-26T13:28:47,454][INFO ][q.e.i.Log4jSink ] [node_s_0]REWRITER_ID[ QUERQY ] {"id":"id-1002","msg":["common_rules"]}
+        [2021-03-26T13:23:43,006][INFO ][q.o.i.Log4jSink ] [node_s_0]DETAIL[ QUERQY ] {"id":"id-1001","msg":{"common_rules1":[{"APPLIED_RULES":["msg1"]}],"common_rules2":[{"APPLIED_RULES":["msg2"]}]}}
+        [2021-03-26T13:28:47,454][INFO ][q.o.i.Log4jSink ] [node_s_0]REWRITER_ID[ QUERQY ] {"id":"id-1002","msg":["common_rules"]}
 
       Let's decompose this. ``DETAIL[ QUERQY ]`` (line 1) and ``REWRITER_ID[ QUERQY ]``
       (line 2) are `Log4j markers
@@ -589,6 +596,8 @@ _________________________________
       For examples of the output format for types ``DETAIL`` and ``REWRITER_ID`` see
       the Log4j sink output above. It is up to the individual rewriter what log
       message the emit for type ``DETAIL``.
+
+      :raw-html:`<span class="opensearch">If Querqy for OpenSearch plugin v2.0 or later runs in a <a class="reference internal" href="opensearch-search-pipeline.html">search pipeline</a>, the <code class="docutils literal notranslate"><span class="pre">type</span></code> in the query also controls the output in the <code class="docutils literal notranslate"><span class="pre">ext.querqy</span></code> object of the search response, where it overrides the default <code class="docutils literal notranslate"><span class="pre">type</span></code> of the pipeline's response processor. Log4j messages are written once per request, on the coordinating node, instead of once per shard.</span>`
 
    .. group-tab:: Solr
 

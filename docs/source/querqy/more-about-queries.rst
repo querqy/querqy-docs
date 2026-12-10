@@ -268,6 +268,17 @@ Reference
 
         Default: ``1.0``
 
+      refresh_config
+        Values: ``no`` ``check`` ``force``
+
+        OpenSearch only, Querqy for OpenSearch plugin v2.0 or later. Controls
+        whether the rewriter configurations are reloaded for this request, for
+        example to see the effect of a changed rule immediately. Can also be set
+        per rewriter in the ``rewriters`` list. Don't use ``check`` or ``force``
+        for production traffic. See :ref:`querqy-opensearch-refresh-config`.
+
+        Default: ``no``
+
    .. group-tab:: Solr
 
       qf (query fields)

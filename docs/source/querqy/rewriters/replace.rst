@@ -69,6 +69,8 @@ As a first step, the Replace Rewriter is configured
             }
         }
 
+      .. include:: hint-opensearch-core-plugin.txt
+
    .. group-tab:: Solr
 
       | :code:`POST /solr/mycollection/querqy/rewriter/replace?action=save`

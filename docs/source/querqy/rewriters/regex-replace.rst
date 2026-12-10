@@ -86,6 +86,8 @@ Setup
       ``ignoreCase`` (optional, default: ``true``)
         When ``true``, pattern matching is case-insensitive.
 
+      .. include:: hint-opensearch-core-plugin.txt
+
    .. group-tab:: Solr
 
       Coming soon

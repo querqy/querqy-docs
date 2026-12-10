@@ -60,6 +60,8 @@ Configuring rules
             }
         }
 
+      .. include:: hint-opensearch-core-plugin.txt
+
    .. group-tab:: Solr
 
       The rules for the 'Common Rules Rewriter' are passed as the ``rules`` property
@@ -544,14 +546,121 @@ The following restrictions apply to delete rules:
 * Querqy will not delete the only term in a query.
 
 
+.. _querqy-rewriters-common-rules-decorate:
+
 DECORATE rules
 --------------
 
 .. tabs::
 
-   .. group-tab:: Elasticsearch/OpenSearch
+   .. group-tab:: Elasticsearch
 
-      This feature is only available for Solr.
+      This feature is only available for Solr and OpenSearch.
+
+   .. group-tab:: OpenSearch
+
+      .. note:: DECORATE rules are available in Querqy for OpenSearch plugin
+        v2.0 or later, and only if Querqy runs in a :ref:`search pipeline
+        <querqy-opensearch-search-pipeline>` with a :code:`querqy_rewrite`
+        response processor.
+
+      Decorate rules are not strictly query rewriting rules but they are quite handy
+      to add query-dependent information to search results. For example, in online
+      shops there are almost always a few search queries that have nothing to do with
+      the products in the shop but with deliveries, T&C, FAQs and other service
+      information. A decorate rule matches those search terms and adds the configured
+      information to the search results:
+
+      .. code-block:: Text
+        :linenos:
+
+        faq =>
+          DECORATE: REDIRECT /service/faq
+
+      The OpenSearch response will then contain an array :code:`decorations` in
+      the :code:`ext.querqy` object, with the right-hand side expressions of
+      the matching decorate rules:
+
+      .. code-block:: JSON
+        :linenos:
+        :emphasize-lines: 5-7
+
+        {
+          "hits": { "...": "..." },
+          "ext": {
+            "querqy": {
+              "decorations": [
+                "REDIRECT /service/faq"
+              ]
+            }
+          }
+        }
+
+      Querqy does not inspect the right-hand side of the decorate instruction
+      ('REDIRECT /service/faq') but returns the configured value 'as is'. You could
+      even configure a JSON-formatted value in this place but you have to assure that
+      the value does not contain any line break.
+
+      .. rubric:: Keyed decorations
+
+      A decorate instruction can be given a key, which is put in brackets after the
+      ``DECORATE`` predicate. Keyed decorations are grouped by their key in the
+      response, so that a client will find all decorations for a given key in one
+      place - even if the decorations were emitted by several different rules. This is
+      useful, for example, if the client renders banners and messages in different
+      parts of the search result page:
+
+      .. code-block:: Text
+        :linenos:
+
+        sale =>
+          DECORATE(banner): /banners/summer-sale.png
+
+        discount =>
+          DECORATE(banner): /banners/discounts.png
+          DECORATE(message): Discounts cannot be combined
+
+      For the query 'sale discount', the :code:`ext.querqy` object will contain
+      an object :code:`decorationsByKey` with one array per key:
+
+      .. code-block:: JSON
+        :linenos:
+        :emphasize-lines: 5-13
+
+        {
+          "hits": { "...": "..." },
+          "ext": {
+            "querqy": {
+              "decorationsByKey": {
+                "banner": [
+                  "/banners/summer-sale.png",
+                  "/banners/discounts.png"
+                ],
+                "message": [
+                  "Discounts cannot be combined"
+                ]
+              }
+            }
+          }
+        }
+
+      The following rules apply to keyed decorations:
+
+      * A key may only contain letters, digits and underscores (``banner``,
+        ``promo_2``). Other characters, such as a hyphen, and empty keys (``DECORATE(): ...``)
+        are rejected when the rules are loaded.
+      * Keyed decorations are returned in :code:`decorationsByKey`, not in
+        :code:`decorations`. Both kinds of decorate instructions can be used
+        together in the same rules.
+      * The values for a key are returned in the order in which the rules were applied.
+        If several rules emit the same value for a key, the value is returned
+        multiple times. By contrast, the values of unkeyed decorations
+        (:code:`decorations`) do not contain duplicates.
+      * As for unkeyed decorations, Querqy returns the value 'as is' and it must not
+        contain any line break.
+
+      See :ref:`querqy-opensearch-search-pipeline` for the complete format of
+      the :code:`ext.querqy` object.
 
    .. group-tab:: Solr
 
@@ -989,6 +1098,8 @@ Rewriter, a rule must match all filters to get applied.
 
  </div>
 
+.. _querqy-rewriters-common-rules-properties-info-logging:
+
 .. rubric:: Using properties for info logging
 
 Querqy rewriters can emit info log messages that can be directed to various
@@ -996,6 +1107,8 @@ log message sinks. If configured, the Common Rules Rewriter will emit the value
 of the ``_log`` property as a log message. If this property is not defined,
 it will use the value of ``_id`` property and fall back to an auto-generated
 id if the '_id' property also wasn't specified.
+
+:raw-html:`<span class="opensearch">When Querqy for OpenSearch plugin v2.0 or later runs in a <a class="reference internal" href="../opensearch-search-pipeline.html">search pipeline</a>, the same value is returned as the <code class="docutils literal notranslate"><span class="pre">message</span></code> of an applied rule in the <code class="docutils literal notranslate"><span class="pre">ext.querqy</span></code> object of the search response.</span>`
 
 .. include:: hint-rewrite-chain.txt
 
@@ -1051,6 +1164,7 @@ Configuration
           "config": {
               "rules" : "notebook =>\nSYNONYM: laptop",
               "ignoreCase": true,
+              "boostMethod": "MULTIPLICATIVE",
               "querqyParser": "querqy.rewrite.commonrules.WhiteSpaceQuerqyParserFactory"
           }
         }
@@ -1064,6 +1178,14 @@ Configuration
         Ignore case in input matching for rules?
 
         Default: ``true``
+
+      boostMethod
+        How to combine UP/DOWN boosts with the score of the main user query.
+        Available methods are ``ADDITIVE`` and ``MULTIPLICATIVE``. The value is
+        case-insensitive. Available in Querqy for OpenSearch plugin v2.0 or
+        later.
+
+        Default: ``ADDITIVE``
 
       querqyParser
         The querqy.rewrite.commonrules.QuerqyParserFactory to use for parsing strings
