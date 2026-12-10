@@ -25,6 +25,8 @@ approach is to use the Replace Rewriter in order to standardize all mentioned va
 ``mobile``. Furthermore, the rewriter supports the handling of term variations in a more generic
 way using prefix and suffix wildcards.
 
+.. include:: hint-searchnik.txt
+
 
 Setup
 =====

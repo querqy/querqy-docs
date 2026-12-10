@@ -17,6 +17,8 @@ with two exceptions:
 * Very few features are not available in Elasticsearch/OpenSearch (yet) which
   will be mentioned at the feature.
 
+.. include:: hint-searchnik.txt
+
 Configuring rules
 =================
 
