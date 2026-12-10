@@ -1,0 +1,12 @@
+{% extends "!layout.html" %}
+
+{# Searchnik promo box below the navigation in the sidebar #}
+{% block menu %}
+  {{ super() }}
+  <div class="searchnik-promo">
+    <p class="searchnik-promo-title">Searchnik</p>
+    <p>Manage your Querqy rules in a hosted editor, with review steps and
+       previews against your own index. By the maintainers of Querqy.</p>
+    <a href="https://www.searchnik.com/what-is-searchnik.html?utm_source=docs.querqy.org&amp;utm_medium=referral&amp;utm_campaign=docs-sidebar">Learn more &rarr;</a>
+  </div>
+{% endblock %}

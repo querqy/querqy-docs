@@ -38,3 +38,30 @@
 
 }
 .se-tab-elasticsearch {}
+
+/* Searchnik promo box in the sidebar (see _templates/layout.html) */
+.wy-menu .searchnik-promo {
+  margin: 24px 16px 16px 16px;
+  padding: 12px 14px;
+  border: 1px solid #555555;
+  border-radius: 4px;
+  color: #b3b3b3;
+  font-size: 90%;
+  line-height: 1.4;
+}
+.wy-menu .searchnik-promo p {
+  margin: 0 0 8px 0;
+}
+.wy-menu .searchnik-promo .searchnik-promo-title {
+  color: #ffffff;
+  font-weight: bold;
+}
+.wy-menu .searchnik-promo a {
+  display: inline;
+  padding: 0;
+  color: #6ab0de;
+}
+.wy-menu .searchnik-promo a:hover {
+  background: none;
+  text-decoration: underline;
+}

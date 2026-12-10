@@ -14,6 +14,14 @@ Introduction to SMUI
 SMUI is a tool for managing Solr-based onsite search. It provides a web
 user interface for maintaining and deploying Querqy Rules.
 
+.. tip:: Looking for a hosted service instead of running SMUI yourself?
+   `Searchnik <https://www.searchnik.com/what-is-searchnik.html?utm_source=docs.querqy.org&utm_medium=referral&utm_campaign=docs-smui>`__
+   is a hosted tool for managing Querqy rules for OpenSearch, Elasticsearch
+   and Solr. It adds more advanced features such as a preview of your rules
+   against your own index before they go live, and workflow management with
+   review and approval steps and tasks. It is made by the maintainers of
+   Querqy.
+
 .. |SMUI Build Status (on Travis CI)| image:: https://travis-ci.org/querqy/smui.svg?branch=master
    :target: https://travis-ci.org/querqy/smui
 
