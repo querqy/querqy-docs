@@ -1,0 +1,4 @@
+.. note:: If you use the Querqy OpenSearch Core plugin (Querqy for OpenSearch
+   plugin v2.0 or later, for example, on Amazon OpenSearch Service), there is
+   no REST API. Save the request body to a file instead and pass it to the
+   :code:`put` action of the :ref:`config CLI <querqy-opensearch-config-cli>`.

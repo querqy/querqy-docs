@@ -43,8 +43,31 @@ Release notes
 
    .. group-tab:: OpenSearch
 
-      Release notes for Querqy for **OpenSearch** can be found `here  <https://github.com/querqy/querqy-opensearch/tags>`__.
-      
+      .. rubric:: Major changes in Querqy for OpenSearch plugin v2.0
+
+      Released for OpenSearch 3.5.0, 3.7.0 and 3.9.0.
+
+      - Querqy can run as a processor in an OpenSearch
+        :ref:`search pipeline <querqy-opensearch-search-pipeline>`. This enables
+        :ref:`DECORATE rules <querqy-rewriters-common-rules-decorate>`,
+        information about the applied rules in the search response and
+        query-dependent filters for all legs of a hybrid query.
+      - Querqy comes as a full plugin and as the Querqy OpenSearch Core plugin,
+        which has no REST API for managing rewriter configurations and can be
+        installed on Amazon OpenSearch Service. Rewriters are
+        managed with the new :ref:`config CLI <querqy-opensearch-core-plugin>`
+        when the core plugin is used.
+      - The Word Break Rewriter can use a
+        :ref:`dictionary file <querqy-opensearch-word-break-dictionaries>`
+        (:code:`dictionaryId`) instead of an index field.
+      - New query parameter :ref:`refresh_config <querqy-opensearch-refresh-config>`.
+      - New :code:`boostMethod` option for the Common Rules Rewriter.
+      - **Breaking change:** rewriters are stored in the new index
+        :code:`opensearch-querqy-store` and are not migrated. Save all rewriters
+        again after upgrading. See :ref:`querqy-opensearch-upgrading-to-2`.
+
+      Release notes for all versions of Querqy for **OpenSearch** can be found `here  <https://github.com/querqy/querqy-opensearch/tags>`__.
+
 
    .. group-tab:: Solr
 

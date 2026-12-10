@@ -272,6 +272,36 @@ search engine below.
 
       will delete your common_rules rewriter.
 
+      .. rubric:: Managing rewriters without the REST API (Querqy OpenSearch Core plugin)
+
+      Since Querqy for OpenSearch plugin v2.0, Querqy comes as a full plugin and
+      as the Querqy OpenSearch Core plugin. The core plugin has no REST API for
+      managing rewriter configurations, so it can be installed on Amazon
+      OpenSearch Service. With the core plugin, you manage rewriters with the
+      :ref:`config CLI <querqy-opensearch-config-cli>`. You save the same
+      rewriter definition as in the REST API example above from a file:
+
+      .. code-block:: shell
+
+        java -jar opensearch-querqy-config-cli-<version>.jar put \
+          --url https://<host>:<port> \
+          --id common_rules \
+          --config-file ./common_rules.json
+
+      To update the rewriter, run :code:`put` again. To delete it, run:
+
+      .. code-block:: shell
+
+        java -jar opensearch-querqy-config-cli-<version>.jar delete \
+          --url https://<host>:<port> \
+          --id common_rules
+
+      The rewriter documentation in the following chapters shows the REST API
+      requests. With the core plugin, save the request body to a file and pass
+      it to the config CLI. See :ref:`querqy-opensearch-core-plugin` for
+      authentication options, including AWS request signing, and for when your
+      changes become visible.
+
 
    .. group-tab:: Solr
 

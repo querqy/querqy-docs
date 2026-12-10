@@ -53,6 +53,8 @@ OpenSearch, :ref:`get started here <querqy-index>`!
    querqy/rewriters
    querqy/more-about-queries
    querqy/logging-and-debugging-rewriters
+   querqy/opensearch-search-pipeline
+   querqy/opensearch-core-plugin
    querqy/elasticsearch-plugin-configuration
    querqy/solr-plugin-configuration
    querqy/release-notes

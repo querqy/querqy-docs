@@ -71,6 +71,8 @@ the JSON is put into a string value for the property ``config``.
             }
         }
 
+      .. include:: hint-opensearch-core-plugin.txt
+
    .. group-tab:: Solr
 
       | :code:`POST /solr/mycollection/querqy/rewriter/number_unit?action=save`

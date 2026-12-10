@@ -94,7 +94,56 @@ Installation
 
    .. group-tab:: OpenSearch
 
+      .. rubric:: Querqy for OpenSearch versions
+
+      Querqy for OpenSearch plugin v2.0 adds the following features:
+
+      * Querqy can run in an :ref:`OpenSearch search pipeline
+        <querqy-opensearch-search-pipeline>`, which enables DECORATE rules,
+        information about applied rules in the search response and
+        query-dependent filters in hybrid search.
+      * Querqy can be installed on :ref:`Amazon OpenSearch Service
+        <querqy-opensearch-core-plugin>`, using the Querqy OpenSearch Core
+        plugin. It provides the same features as the full plugin except for the
+        REST API for managing rewriter configurations.
+
+      Querqy for OpenSearch plugin v2.0 is currently available for the following
+      OpenSearch versions. Versions for later OpenSearch releases will follow.
+
+      .. list-table::
+        :header-rows: 1
+
+        * - OpenSearch version
+          - Querqy version
+          - Full plugin
+          - Querqy OpenSearch Core plugin (Amazon OpenSearch Service)
+        * - 3.9.0
+          - 2.0.os3.9.0
+          - `opensearch-querqy-2.0.os3.9.0.zip <https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/2.0.os3.9.0/opensearch-querqy-2.0.os3.9.0.zip>`__
+          - `opensearch-querqy-core-2.0.os3.9.0.zip <https://repo1.maven.org/maven2/org/querqy/opensearch-querqy-core/2.0.os3.9.0/opensearch-querqy-core-2.0.os3.9.0.zip>`__
+        * - 3.7.0
+          - 2.0.os3.7.0
+          - `opensearch-querqy-2.0.os3.7.0.zip <https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/2.0.os3.7.0/opensearch-querqy-2.0.os3.7.0.zip>`__
+          - `opensearch-querqy-core-2.0.os3.7.0.zip <https://repo1.maven.org/maven2/org/querqy/opensearch-querqy-core/2.0.os3.7.0/opensearch-querqy-core-2.0.os3.7.0.zip>`__
+        * - 3.5.0
+          - 2.0.os3.5.0
+          - `opensearch-querqy-2.0.os3.5.0.zip <https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/2.0.os3.5.0/opensearch-querqy-2.0.os3.5.0.zip>`__
+          - `opensearch-querqy-core-2.0.os3.5.0.zip <https://repo1.maven.org/maven2/org/querqy/opensearch-querqy-core/2.0.os3.5.0/opensearch-querqy-core-2.0.os3.5.0.zip>`__
+
+      For other OpenSearch versions, Querqy for OpenSearch plugin v1.x is
+      available (see the version selector below). Plugin v1.2 is also available
+      for OpenSearch 3.5.0 and 3.7.0 on `Maven Central
+      <https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/>`__.
+
+      .. warning:: When upgrading from Querqy for OpenSearch plugin v1.x to
+        v2.0, you have to save all rewriters again. See
+        :ref:`querqy-opensearch-upgrading-to-2`.
+
       .. rubric:: Installation under OpenSearch
+
+      These are the installation steps for a self-managed OpenSearch cluster.
+      To install Querqy on Amazon OpenSearch Service, see :ref:`Installing Querqy
+      on Amazon OpenSearch Service <querqy-opensearch-core-plugin>`.
 
       * Stop OpenSearch if it is running.
       * Open a shell and :code:`cd` into your OpenSearch directory.
@@ -110,10 +159,11 @@ Installation
 
         <select class="os-url-select"
           onChange="setOSURL(this.options[this.selectedIndex].value);">
-          <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/1.2.os3.8.0/opensearch-querqy-1.2.os3.8.0.zip">OpenSearch 3.8.0</option>
-          <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/1.2.os3.7.0/opensearch-querqy-1.2.os3.7.0.zip">3.7.0</option>
+          <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/2.0.os3.9.0/opensearch-querqy-2.0.os3.9.0.zip">OpenSearch 3.9.0</option>
+          <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/1.2.os3.8.0/opensearch-querqy-1.2.os3.8.0.zip">3.8.0</option>
+          <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/2.0.os3.7.0/opensearch-querqy-2.0.os3.7.0.zip">3.7.0</option>
           <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/1.2.os3.6.0/opensearch-querqy-1.2.os3.6.0.zip">3.6.0</option>
-          <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/1.2.os3.5.0/opensearch-querqy-1.2.os3.5.0.zip">3.5.0</option>
+          <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/2.0.os3.5.0/opensearch-querqy-2.0.os3.5.0.zip">3.5.0</option>
           <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/1.2.os3.4.0/opensearch-querqy-1.2.os3.4.0.zip">3.4.0</option>
           <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/1.1.os3.1.0/opensearch-querqy-1.1.os3.1.0.zip">3.1.0</option>
           <option value="https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/1.1.os2.19.2/opensearch-querqy-1.1.os2.19.2.zip">2.19.2</option>
@@ -127,12 +177,15 @@ Installation
       .. code-block:: shell
 
         ./bin/opensearch-plugin install \
-          "https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/1.2.os3.8.0/opensearch-querqy-1.2.os3.8.0.zip"
+          "https://repo1.maven.org/maven2/org/querqy/opensearch-querqy/2.0.os3.9.0/opensearch-querqy-2.0.os3.9.0.zip"
 
       * Answer :code:`yes` to the security related questions (Querqy needs special
         permissions to load query rewriters dynamically).
       * When you start OpenSearch, you should see an INFO log message
         :code:`loaded plugin [querqy]`.
+
+      This installs the full plugin. To install the core plugin instead, use the
+      URL of the core plugin from the table above.
 
    .. group-tab:: Solr
    
@@ -390,6 +443,14 @@ Making queries using Querqy
       minimal query, which does not use any rewriter, then adding a 'Common Rules
       Rewriter' and finally explaining the full set of parameters, many of them not
       related to query rewriting but to search relevance tuning in general.
+
+      .. note:: Since Querqy for OpenSearch plugin v2.0, you can also run the
+         :code:`querqy` query in an OpenSearch :ref:`search pipeline
+         <querqy-opensearch-search-pipeline>`. The query stays the same, but it
+         is rewritten once on the coordinating node instead of on each shard.
+         This enables DECORATE rules, information about the applied rules in the
+         search response and query-dependent filters for all legs of a hybrid
+         query.
 
 
       .. rubric:: Minimal Query
