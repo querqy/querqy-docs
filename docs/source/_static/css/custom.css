@@ -59,29 +59,37 @@
     box-shadow: none;
   }
 }
+/* Colours of the Searchnik website: teal #006A6A, teal-dark #004a4a,
+   teal-tint #d9e9e9, gold #FFCF7B (buttons) */
 .searchnik-promo-dock .searchnik-promo {
-  padding: 12px 14px;
-  border: 1px solid #555555;
-  border-radius: 4px;
-  color: #b3b3b3;
+  padding: 14px 16px;
+  background: #006A6A;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  color: #d9e9e9;
   font-size: 90%;
   line-height: 1.4;
 }
 .searchnik-promo-dock .searchnik-promo p {
-  margin: 0 0 8px 0;
+  margin: 0 0 10px 0;
 }
 .searchnik-promo-dock .searchnik-promo .searchnik-promo-title {
   color: #ffffff;
+  font-size: 115%;
   font-weight: bold;
 }
 .searchnik-promo-dock .searchnik-promo a {
-  display: inline;
-  padding: 0;
-  color: #6ab0de;
+  display: inline-block;
+  padding: 6px 14px;
+  background: #FFCF7B;
+  border-radius: 6px;
+  color: #004a4a;
+  font-weight: 700;
 }
 .searchnik-promo-dock .searchnik-promo a:hover {
-  background: none;
-  text-decoration: underline;
+  background: #f5bd5c;
+  color: #004a4a;
+  text-decoration: none;
 }
 .searchnik-promo-dock .searchnik-promo-compact {
   display: none;
@@ -94,19 +102,22 @@
     position: sticky;
     width: 100%;
     padding: 10px 16px;
+    background: #006A6A;
     box-shadow: 0 -10px 12px -10px rgba(0, 0, 0, 0.6);
   }
   .searchnik-promo-dock .searchnik-promo {
     display: none;
   }
+  /* The gold is slightly lighter than the website's #FFCF7B, which has a
+     contrast of only 4.4:1 as text on teal */
   .searchnik-promo-dock .searchnik-promo-compact {
     display: block;
     padding: 0;
-    color: #6ab0de;
+    color: #d9e9e9;
     font-size: 90%;
     line-height: 1.4;
   }
   .searchnik-promo-dock .searchnik-promo-compact strong {
-    color: #ffffff;
+    color: #FFD68C;
   }
 }
