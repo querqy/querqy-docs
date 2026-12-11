@@ -1,5 +1,6 @@
 .. tip:: Would you rather edit rules in a UI than in a configuration file?
    `Searchnik <https://www.searchnik.com/what-is-searchnik.html?utm_source=docs.querqy.org&utm_medium=referral&utm_campaign=docs-tip>`__
    is a hosted tool for managing Common Rules and Replace rules for
-   OpenSearch, Elasticsearch and Solr, with review steps and previews against
-   your own index. It is made by the maintainers of Querqy.
+   OpenSearch, Elasticsearch and Solr, with review steps, previews against
+   your own index, and impact tracking based on your search analytics. It is
+   made by the maintainers of Querqy.

@@ -18,9 +18,11 @@ user interface for maintaining and deploying Querqy Rules.
    `Searchnik <https://www.searchnik.com/what-is-searchnik.html?utm_source=docs.querqy.org&utm_medium=referral&utm_campaign=docs-smui>`__
    is a hosted tool for managing Querqy rules for OpenSearch, Elasticsearch
    and Solr. It adds more advanced features such as a preview of your rules
-   against your own index before they go live, and workflow management with
-   review and approval steps and tasks. It is made by the maintainers of
-   Querqy.
+   against your own index before they go live, workflow management with
+   review and approval steps and tasks, and impact tracking: Searchnik is
+   connected to your search analytics, shows how much search traffic a rule
+   affects, and how the KPIs of the affected queries moved after the rule went
+   live. It is made by the maintainers of Querqy.
 
 .. |SMUI Build Status (on Travis CI)| image:: https://travis-ci.org/querqy/smui.svg?branch=master
    :target: https://travis-ci.org/querqy/smui
