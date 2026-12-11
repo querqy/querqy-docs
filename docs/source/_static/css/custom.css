@@ -98,6 +98,11 @@
 /* Phone layout (the theme's breakpoint): the menu is an overlay, so pin only
    a one-line version that spans the full width of the menu */
 @media screen and (max-width: 768px) {
+  /* The theme leaves a 2em strip of the sidebar below the scrolling area;
+     remove it so that the teal bar sits flush at the bottom of the menu */
+  .wy-nav-side {
+    padding-bottom: 0;
+  }
   .searchnik-promo-dock {
     position: sticky;
     width: 100%;
